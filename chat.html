@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chat - ChatApp</title>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="chat-page.css" />
+  </head>
+  <body>
+    <div class="chat-container">
+      <!-- SIDEBAR -->
+      <div class="sidebar">
+        <div class="sidebar-header">
+          <div class="user-profile">
+            <div class="user-avatar-large" id="userAvatarLarge">U</div>
+            <div class="user-details">
+              <h3 id="userName">User</h3>
+              <p id="userEmail">user@email.com</p>
+            </div>
+          </div>
+
+          <div class="user-id-section">
+            <div class="user-id-label">Your User ID</div>
+            <div class="user-id-value">
+              <span id="currentUserId">Loading...</span>
+              <button class="copy-btn" id="copyBtn">Copy</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="new-chat-section">
+          <div class="new-chat-label">Mulai Chat Baru</div>
+          <div class="new-chat-input-group">
+            <input
+              type="text"
+              class="new-chat-input"
+              id="targetUserId"
+              placeholder="Paste User ID disini"
+            />
+            <button class="btn-start-chat" id="startChatBtn">Chat</button>
+          </div>
+        </div>
+
+        <div class="contacts-header">Kontak Aktif</div>
+
+        <div class="contacts-list" id="contactsList">
+          <div class="loading">Memuat kontak...</div>
+        </div>
+
+        <div class="logout-section">
+          <button class="btn-logout" id="logoutBtn">🚪 Keluar</button>
+        </div>
+      </div>
+
+      <!-- CHAT AREA -->
+      <div class="chat-area">
+        <div id="emptyChatState" class="empty-chat">
+          <div class="empty-chat-icon">💬</div>
+          <h3>Selamat Datang di ChatApp!</h3>
+          <p>
+            Pilih kontak dari sidebar atau mulai chat baru<br />dengan
+            memasukkan User ID
+          </p>
+        </div>
+
+        <div
+          id="activeChatArea"
+          style="display: none; flex: 1; display: flex; flex-direction: column"
+        >
+          <div class="chat-header">
+            <div class="chat-header-avatar" id="chatHeaderAvatar">U</div>
+            <div class="chat-header-info">
+              <h3 id="chatHeaderName">User</h3>
+              <p id="chatHeaderId">User ID</p>
+            </div>
+          </div>
+
+          <div class="chat-messages" id="chatMessages"></div>
+
+          <div class="chat-input-area">
+            <div class="chat-input-wrapper">
+              <textarea
+                class="chat-input"
+                id="messageInput"
+                placeholder="Ketik pesan..."
+                rows="1"
+              ></textarea>
+              <button class="btn-send" id="sendBtn">➤</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script src="chat.js"></script>
+  </body>
+</html>
